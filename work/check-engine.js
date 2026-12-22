@@ -1,8 +1,8 @@
 'use strict';
 const vm = require('node:vm'), fs = require('node:fs'), path=require('node:path');
 const assert=require('node:assert/strict');
-const game=vm.runInNewContext(['engine','routes-a','routes-b','world'].map(f=>fs.readFileSync(path.join(__dirname,f+'.js'),'utf8')).join('\n;\n')+'\n;({cars,items,nodes,endings,emptyPack,cost,load,recommended,newRun,routes,encounter,chooseEvent,travel,stopReason})');
-const {cars,items,nodes,endings,emptyPack,cost,load,recommended,newRun,routes,encounter,chooseEvent,travel,stopReason}=game;
+const game=vm.runInNewContext(['engine','routes-a','routes-b','world'].map(f=>fs.readFileSync(path.join(__dirname,f+'.js'),'utf8')).join('\n;\n')+'\n;({cars,items,nodes,endings,emptyPack,cost,load,recommended,newRun,routes,encounter,chooseEvent,travel,stopReason,approachHP})');
+const {cars,items,nodes,endings,emptyPack,cost,load,recommended,newRun,routes,encounter,chooseEvent,travel,stopReason,approachHP}=game;
 const win=['signal','pair','voice','home'];
 for(let i=0;i<4;i++){
   const p=recommended(i), c=cars[i];
@@ -109,4 +109,17 @@ for(const storm of [true,false]){
     assert.equal(run.loot,box);
     assert.equal(run.stage,1);
   }
+}
+
+// The dash HUD and travel settlement must agree when a hit consumes the last few percent.
+for(const hp of [4,5,12,14]){
+ const run=newRun(1,recommended(1),461581);
+ run.hp=hp;run.stage=4;
+ const shown=approachHP(run,0);
+ assert.equal(shown,Math.max(0,hp-5));
+ assert.equal(run.hp,hp);
+ const damage=shown?8:0;
+ travel(run,0,0,0,true,{damage});
+ assert.equal(run.hp,Math.max(0,shown-damage));
+ assert.equal(run.cause==='broke',shown<=damage);
 }

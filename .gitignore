@@ -10,3 +10,5 @@ work/*.py
 work/*.part
 work/driver.js
 work/repro/
+work/site/
+outputs/*.mp4

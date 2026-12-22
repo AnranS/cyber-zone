@@ -162,6 +162,7 @@ window.startDrive=function(canvas,opts){
   $('deadline').textContent=Math.max(0,s.margin).toFixed(1);
   $('dial').textContent=Math.round(3.6*s.speed*clamp(t/introSec));
   $('dashhp').textContent=Math.max(0,opts.hp-s.damage)+'%';
+  $('dashhp').classList.toggle('low',opts.hp-s.damage<=28);
   $('rpm').style.transform='scaleX('+clamp(s.speed/35)+')';
   $('rallyProgress').style.transform='scaleX('+clamp(s.d/sim.length)+')';
   $('raceUI').classList.toggle('urgent',s.margin<7||s.pressure>.69);

@@ -8,3 +8,12 @@ const art=Object.fromEntries(['cover','cars','land','stages','more','dirt','shal
 const out=read('shell.html').replace('/*STYLE*/',()=>read('style.css')).replace('/*ART*/{}',()=>JSON.stringify(art)).replace('/*SCRIPTS*/',()=>script.replace(/<\/script/gi,'<\\/script'));
 fs.mkdirSync(__dirname+'/../outputs',{recursive:true});
 fs.writeFileSync(__dirname+'/../outputs/赛博禁区.html',out);
+
+// Publish only the self-contained game and its link preview to the Pages branch.
+if(process.argv.includes('--site')){
+ const site=__dirname+'/site';
+ fs.mkdirSync(site,{recursive:true});
+ fs.writeFileSync(site+'/index.html',out);
+ fs.copyFileSync(__dirname+'/cover.webp',site+'/cover.webp');
+ fs.writeFileSync(site+'/.nojekyll','');
+}

@@ -433,3 +433,6 @@ dialog header button{border:0;background:transparent}
  .join{margin-top:8px}.join .soft,.join .action{height:38px;font-size:14px}
  .places{gap:7px}.destination{height:78px;flex-basis:106px;padding:6px}.destination small{top:5px}
 }
+
+.homeHead .brand strong small{display:block;color:#ff9a53;font:700 10px/1.1 Arial,sans-serif;letter-spacing:.23em;margin-top:4px}
+#dashhp.low{color:#ff8651}

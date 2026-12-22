@@ -52,6 +52,8 @@ function routes(s){
   return {name,km,risk,water:w,hp:Math.round(h*c.armor),desc,fuel:Math.ceil(km*c.rate/100),hours:[3,3,4,5,7,3][s.stage]-i};
  });
 }
+// The final dash happens after the ordinary road. Only travel() commits the cost.
+function approachHP(s,index){return Math.max(0,s.hp-routes(s)[index].hp)}
 const story=[
  '七号观测站要拆了。你的任务是穿过六段荒漠，把站里的最后一盘录音送到西岸。发车前，电台里传来一个女孩的声音。“七号呼叫……还有人听得见吗？”',
  '湖面把天空照得雪亮。无线电只剩下杂音，南边有一行浅得快看不清的车辙。',
@@ -63,7 +65,14 @@ const story=[
 function encounter(s){
  const has=k=>s.p[k]>0, f=s.flags;
  function opt(title,hint,body,effect={},lock=''){return {title,hint,body,effect,lock}}
- if(s.chapter)return s.phase==='chance'?sideEvent(s,opt):book(s).events[s.stage-1](s,opt);
+ if(s.chapter){
+  if(s.phase==='chance')return sideEvent(s,opt);
+  const event=book(s).events[s.stage-1](s,opt);
+  // Vary the position of key choices by chapter and scene. Reopening a save keeps their order.
+  const options=event[2],offset=(s.chapter+2*s.stage+Math.floor(s.stage/2))%options.length;
+  event[2]=options.slice(offset).concat(options.slice(0,offset));
+  return event;
+ }
  if(s.phase==='chance'){
   const roll=(s.seed+(s.stage===4?1:0))%3;
   if(roll===0)return ['右后轮的异响','碎石扎进胎壁，轮胎发出细细的漏气声。后备箱里的工具颠得叮当响。',[

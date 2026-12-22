@@ -1,6 +1,8 @@
 # 赛博禁区
 
-一款可以离线游玩的中文公路探险游戏。带上十万元预算，买车、装物资、选路，在天气变坏前赶到下一站。七章共 42 段路，每段有两条路线，沿途的选择、车况和收集到的线索都会影响结局。
+**Astra 制作**　·　[直接在线试玩](https://anrans.github.io/cyber-zone/)　·　[下载离线版](https://github.com/AnranS/cyber-zone/raw/refs/heads/main/outputs/赛博禁区.html)
+
+一款可以离线游玩的中文公路探险游戏。带上十万元预算，买车、装物资、选路，在天气变坏前赶到下一站。七章共 62 个结局、42 段路，每段有两条路线，沿途的选择、车况和收集到的线索都会影响结局。
 
 ![罗布泊沙暴中的越野车](work/cover.webp)
 
@@ -38,7 +40,9 @@ npm --prefix work test
 npm --prefix work run build
 ```
 
-成品生成在 `outputs/赛博禁区.html`。如需单独调试，可执行以下脚本。
+成品生成在 `outputs/赛博禁区.html`。运行 `node work/build.js --site` 可以同时生成 `work/site/`。GitHub Pages 从 `gh-pages` 分支根目录发布该目录下的三个文件。
+
+如需单独调试，可执行以下脚本。
 
 | 命令 | 覆盖范围 |
 | --- | --- |

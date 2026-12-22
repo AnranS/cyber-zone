@@ -72,20 +72,20 @@ function gallery(focus=false){
 }
 function home(){
  const resume=s&&s.phase!=='end';
- root('home',(region.id?pic(region.id):'')+'<canvas id="dust" aria-hidden="true"></canvas><header class="homeHead"><div class="brand">'+emblem+'<strong>CYBER ZONE</strong></div>'+toolsRow(true)+'</header>'+
+ root('home',(region.id?pic(region.id):'')+'<canvas id="dust" aria-hidden="true"></canvas><header class="homeHead"><div class="brand">'+emblem+'<strong>CYBER ZONE <small>BY ASTRA</small></strong></div>'+toolsRow(true)+'</header>'+
  '<main class="titleblock"><h1><img src="'+logo+'" alt="赛博禁区"></h1>'+
  btn('atlas','<i></i><span>'+region.number+'</span><b>'+region.title+'</b>'+ic('chev',18),'episode')+
  '<div class="mainmenu">'+btn(resume?'resume':'new','<span>'+ic('compass',26)+(resume?'继续探险':'开始探险')+'</span>'+ic('next',27),'start focus')+
  (resume?btn('new','重新出发　/　'+region.nodes[s.stage]+' · '+s.km+' km','reset'):'')+
  '<div class="links">'+btn('atlas',ic('map',20)+'禁区地图<sup>7</sup>','','aria-label="禁区地图"')+'<em></em>'+btn('archive',ic('book',20)+'探险档案')+'</div></div></main>'+
- '<footer>'+btn('help',ic('info',16)+'本作为虚构生存游戏，请勿擅入无人区')+'<div class="demoentry">'+btn('trial',ic('wind',22)+region.trial+ic('chev',16),'trial')+'<span>V 3.0</span></div></footer>','home');dust();
+ '<footer>'+btn('help',ic('info',16)+'本作为虚构生存游戏，请勿擅入无人区')+'<div class="demoentry">'+btn('trial',ic('wind',22)+region.trial+ic('chev',16),'trial')+'<span>V 3.1</span></div></footer>','home');dust();
 }
 function archive(){
  const found=foundIn(region.id),all=region.endings;
  pop('探险档案','<div class="shelf"><h3>'+region.name+'　'+found.length+' / '+Object.keys(all).length+' 个结局</h3><div class="collection">'+Object.entries(all).map(([id,v])=>'<span class="'+(found.includes(id)?'known':'')+'">'+(found.includes(id)?ic('flag',17)+v[0]:ic('lock',15)+'尚未发现')+'</span>').join('')+'</div></div><h3>七章旅程记录</h3>'+(data.past.length?data.past.map((r,i)=>btn('history:'+i,'<span>'+book(r).name+'　/　'+book(r).endings[r.end][0]+'<small>'+cars[r.car].name+'　/　'+r.km+' km</small></span>'+ic('chev',17),'switchrow')).join(''):'<p>探险结束后，你的路线、结局和称号会记录在这里。</p>')+action('atlas','切换章节','map'),'wide');
 }
 function help(){
- pop('探险手册','<h3>'+region.title+'</h3><p>'+region.mission+' 在禁区地图可以直接进入七个章节，每章都有自己的存档。用 10 万元选好车辆、装载物资，每段从两条路线中选一条，完成六段旅程。</p><h3>'+region.timer+'</h3><p>'+region.guide+(region.id?' 选择路线或处理事件会改变'+region.risk+'。达到 100 时本次旅程结束，即使有卫星电话也无法继续。':'')+'</p><h3>油、水与车况</h3><p>油水自动计入总量。结算时燃油或饮水不足、车况归零都会中断穿越。可以在后备箱使用修理工具，卫星电话可在物资耗尽或车辆损坏时求援。</p><h3>驾驶与选择</h3><p>车辆自动巡航，按方向键或 A、D 转向，W 或 ↑ 加速，空格或 ↓ 刹车。手机长按底部按钮。撞击会掉速，损伤取决于速度和车型。<br><br>橙箱补充 4 L 油和 1 L 水'+(region.id?'，降低 3 点'+region.risk:'')+'。超时损失 12% 车况和 2 L 水'+(region.id?'，额外增加 12 点'+region.risk:'')+'。自动驾驶只结算路线消耗，中途跳过保留已有损伤和补给。</p><p>每次选择后自动保存。驾驶中返回主页或刷新，会从该段起点继续。试驾不影响探险存档。</p><small>本游戏的任务、路线、危险指数与资源数据均属虚构，请勿用作现实活动指引。</small>');
+ pop('探险手册','<h3>'+region.title+'</h3><p>'+region.mission+' 在禁区地图可以直接进入七个章节，每章都有自己的存档。用 10 万元选好车辆、装载物资，每段从两条路线中选一条，完成六段旅程。</p><h3>'+region.timer+'</h3><p>'+region.guide+(region.id?' 选择路线或处理事件会改变'+region.risk+'。达到 100 时本次旅程结束，即使有卫星电话也无法继续。':'')+'</p><h3>油、水与车况</h3><p>油水自动计入总量。结算时燃油或饮水不足、车况归零都会中断穿越。可以在后备箱使用修理工具，卫星电话可在物资耗尽或车辆损坏时求援。</p><h3>驾驶与选择</h3><p>车辆自动巡航，按方向键或 A、D 转向，W 或 ↑ 加速，空格或 ↓ 刹车。手机长按底部按钮。仪表上的车况已预扣本段基础路损。撞击会掉速，损伤取决于速度和车型。<br><br>橙箱补充 4 L 油和 1 L 水'+(region.id?'，降低 3 点'+region.risk:'')+'。超时损失 12% 车况和 2 L 水'+(region.id?'，额外增加 12 点'+region.risk:'')+'。自动驾驶只结算路线消耗，中途跳过保留已有损伤和补给。</p><p>每次选择后自动保存。驾驶中返回主页或刷新，会从该段起点继续。试驾不影响探险存档。</p><small>本游戏的任务、路线、危险指数与资源数据均属虚构，请勿用作现实活动指引。</small>');
 }
 function head(back,title,moneyLeft){
  return '<header class="setuphead">'+btn(back,ic('back',20)+title,'plain')+'<div class="balance">剩余预算 <b>'+money(moneyLeft)+'</b></div>'+mini('audio',data.audio?'audio':'mute',data.audio?'关闭声音':'开启声音')+'</header>';
@@ -173,7 +173,8 @@ function drive(trial=false){
  if(!trial&&!data.manual){conclude();return}
  const t=trial?{car:1,stage:2,seed:617,hp:100,risk:28}:s;
  const r=trial?1:pathChoice;
- const hp=t.hp;
+ const hp=trial?t.hp:approachHP(t,r);
+ if(hp<=0){conclude();return}
  const pad=(act,label,keys)=>'<button type="button" data-steer="'+act+'" aria-label="'+label+'"><b>'+label+'</b><small>'+keys+'</small></button>';
  root('driving','<canvas id="drive" tabindex="-1" aria-label="越野驾驶"></canvas><div id="raceUI" class="intro terrain'+region.id+'">'+
   '<div class="shade"></div><div class="hurt"></div><div class="blown"></div>'+
@@ -183,7 +184,7 @@ function drive(trial=false){
   '<div class="roadID"><small>'+(trial?region.trial:region.nodes[t.stage]+'　›　'+region.nodes[t.stage+1])+'</small><div>'+region.goal+'剩余　<strong id="metres"></strong> m</div></div>'+
   '<div id="alert" aria-live="polite"></div>'+
   '<div class="dash"><div class="speed"><b id="dial">0</b> km/h<div><i id="rpm"></i></div></div>'+
-  '<div class="condition"><div>'+ic('wrench',18)+'车况 <b id="dashhp"></b></div><div>'+ic('box',18)+'补给 <b id="foundBox">0</b> / 2</div></div></div>'+
+  '<div class="condition"><div>'+ic('wrench',18)+(trial?'车况':'扣损后车况')+' <b id="dashhp"></b></div><div>'+ic('box',18)+'补给 <b id="foundBox">0</b> / 2</div></div></div>'+
   '<div class="startPrompt">' +region.prompt+'</div>'+
   '<div id="rallyPad">'+pad('left','左转','← / A')+pad('right','右转','→ / D')+pad('brake','刹车','空格')+pad('gas','加速','↑ / W')+'</div></div>','drive');
  SFX.play('start');
@@ -288,8 +289,9 @@ async function handle(act){
  case 'force':hide();chooseEvent(s,n);update();break;
  case 'drive':{
   const r=routes(s)[pathChoice];
-  if(s.risk+r.risk>=100)confirmPop('风险预警',region.risk+'将达到上限，旅程可能中断。可换一条路，或手动拾取补给降低风险。','go','继续前进');
-  else if(r.fuel>s.fuel||r.water>s.water||r.hp>=s.hp)confirmPop('资源预警','当前路线的基础消耗超过可用资源或将使车况归零。可以更换路线、在后备箱修车，或承担中断穿越的风险。','go','继续前进');
+  if(r.hp>=s.hp)confirmPop('本段路损将使车况归零','当前车况 '+s.hp+'%，这条路要消耗 '+r.hp+'%。即使没有碰撞也无法通过。可以换路或先在后备箱修车。','go','仍然出发');
+  else if(s.risk+r.risk>=100)confirmPop('风险预警',region.risk+'将达到上限，旅程可能中断。可换一条路，或手动拾取补给降低风险。','go','继续前进');
+  else if(r.fuel>s.fuel||r.water>s.water)confirmPop('资源预警','当前路线的油水消耗超过了储备。可以更换路线、在后备箱修车，或承担中断穿越的风险。','go','继续前进');
   else drive();break}
  case 'go':hide();drive();break;
  case 'fix':if(s.hp<100&&s.p.repair>0){s.p.repair--;let h=Math.min(30,100-s.hp);s.hp+=h;entry(s,'使用修理工具','车况 +'+h+'，已恢复到 '+s.hp+'%。');SFX.play('buy');storeGame();hide();redo(play);toast('维修完成，车况 +'+h)}break;
