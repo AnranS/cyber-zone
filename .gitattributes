@@ -1,0 +1,2 @@
+outputs/*.html -text -diff linguist-generated=true
+*.webp binary

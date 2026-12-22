@@ -1,0 +1,13 @@
+{
+  "name": "cyber-zone",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node check-engine.js && node check-chapters.js && node check-drive.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "three": "^0.180.0"
+  }
+}
